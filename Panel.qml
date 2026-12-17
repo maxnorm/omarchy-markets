@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -107,7 +108,7 @@ Panel {
   // ---- Presentation helpers shared by every row.
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
   readonly property color mutedForeground: Qt.darker(barForeground, 1.5)
-  readonly property color urgentForeground: bar ? bar.urgent : Color.urgent
+  readonly property color urgentForeground: bar ? bar.urgent : Commons.Color.urgent
 
   // Up/down tints: settings override > theme palette (colors.toml) > fallback.
   property string themeGreen: ""
@@ -166,7 +167,7 @@ Panel {
 
   FileView {
     id: themeColors
-    path: Color.currentThemePath + "/colors.toml"
+    path: Commons.Color.currentThemePath + "/colors.toml"
     watchChanges: true
     printErrors: false
     onFileChanged: reload()
@@ -981,8 +982,8 @@ Panel {
                     height: chipText.implicitHeight + Style.space(6)
                     radius: Style.cornerRadius
                     color: chip.selected
-                      ? Style.selectedFillFor(root.barForeground, Color.accent)
-                      : (chipMouse.containsMouse ? Style.hoverFillFor(root.barForeground, Color.accent) : "transparent")
+                      ? Style.selectedFillFor(root.barForeground, Commons.Color.accent)
+                      : (chipMouse.containsMouse ? Style.hoverFillFor(root.barForeground, Commons.Color.accent) : "transparent")
 
                     Text {
                       id: chipText
@@ -1024,8 +1025,8 @@ Panel {
               height: currencyText.implicitHeight + Style.space(6)
               radius: Style.cornerRadius
               color: currencyChip.active
-                ? Style.selectedFillFor(root.barForeground, Color.accent)
-                : (currencyMouse.containsMouse ? Style.hoverFillFor(root.barForeground, Color.accent) : "transparent")
+                ? Style.selectedFillFor(root.barForeground, Commons.Color.accent)
+                : (currencyMouse.containsMouse ? Style.hoverFillFor(root.barForeground, Commons.Color.accent) : "transparent")
 
               Text {
                 id: currencyText
@@ -1110,8 +1111,8 @@ Panel {
               opacity: root.dragIndex === index ? 0.92 : (row.closed ? 0.55 : 1)
               transform: Translate { y: root.rowDragShift(index) }
               color: row.selected
-                ? Style.selectedFillFor(root.barForeground, Color.accent)
-                : (rowMouse.containsMouse && row.valid ? Style.hoverFillFor(root.barForeground, Color.accent) : "transparent")
+                ? Style.selectedFillFor(root.barForeground, Commons.Color.accent)
+                : (rowMouse.containsMouse && row.valid ? Style.hoverFillFor(root.barForeground, Commons.Color.accent) : "transparent")
 
               Item {
                 id: gripHandle
@@ -1360,7 +1361,7 @@ Panel {
             anchors.verticalCenter: parent.verticalCenter
             clip: true
             color: root.barForeground
-            selectionColor: Color.accent
+            selectionColor: Commons.Color.accent
             selectedTextColor: root.barForeground
             font.family: root.fontFamily
             font.pixelSize: Style.font.body
@@ -1411,7 +1412,7 @@ Panel {
             width: searchListView.width
             height: searchRowLabel.implicitHeight + Style.space(10)
             radius: Style.cornerRadius
-            color: searchRowMouse.containsMouse ? Style.hoverFillFor(root.barForeground, Color.accent) : "transparent"
+            color: searchRowMouse.containsMouse ? Style.hoverFillFor(root.barForeground, Commons.Color.accent) : "transparent"
 
             Text {
               id: searchRowLabel

@@ -15,6 +15,6 @@
     "description": "Stock & crypto ticker with watchlist",
     "category": "Info",
     "allowMultiple": false,
-    "defaultSection": "center"
+    "defaultSection": "centerEnd"
   }
 }
